@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --background: #111827;
+  --foreground: #ededed;
+  --theme-color: #7dd3fc; /* sky-300 */
+
+  /* Fluid display type scale — headings only, body stays fixed */
+  --text-display-xl: clamp(2rem, calc(4vw + 1rem), 5.5rem);
+  --text-display-lg: clamp(2rem, calc(3vw + 1.25rem), 4rem);
+  --text-display-md: clamp(1.375rem, calc(2vw + 0.875rem), 2.5rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-theme: var(--theme-color);
+  --font-heading: var(--font-tomorrow);
+  --font-body: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(125, 211, 252, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 10% 5%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 40% 70%, rgba(125, 211, 252, 0.05) 0%, transparent 60%),
+    radial-gradient(circle at 90% 95%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #000000 0%, #0f172a 40%, #111827 70%, #0a0a0a 100%);
+  background-attachment: fixed;
+  background-color: #111827;
+  background-size: 100% 100%;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-wrap: balance;
+}
+
+/* Fluid display utilities — replace multi-breakpoint step chains */
+.text-display-xl {
+  font-size: var(--text-display-xl);
+  line-height: 1.03;
+  letter-spacing: -0.01em;
+}
+
+.text-display-lg {
+  font-size: var(--text-display-lg);
+  line-height: 1.08;
+}
+
+.text-display-md {
+  font-size: var(--text-display-md);
+  line-height: 1.15;
+}
+
+/* Prose body — 16px, generous leading for dark-bg legibility */
+.prose-body {
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 68ch;
+}
+
+.text-theme {
+  color: var(--theme-color);
+}
+
+.uppercase-mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Custom cursor styles - only on desktop */
+@media (hover: hover) and (pointer: fine) {
+  body, * {
+    cursor: none !important;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  textarea {
+    cursor: text !important;
+  }
+}
+
+.custom-cursor {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
